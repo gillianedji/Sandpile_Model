@@ -108,9 +108,7 @@ proc sgplot data=avalanches;
     yaxis label="Frequency";
     title "Avalanche-size frequency distribution";
 run;
-\end{lstlisting}
 
-\begin{lstlisting}
 proc iml;
    /* Define the Theil-Sen estimator */
    start TheilSen(X,Y);
