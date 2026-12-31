@@ -80,7 +80,7 @@ The duration-based analysis yields a predicted spectral exponent of **β ≈ 1.5
 - Céline Xin Ci WU
 - Djasmine DIAR
 
-The accompanying French-language report provides the theoretical background, mathematical explanations, simulation algorithms, and detailed statistical results.
+The accompanying report provides the theoretical background, mathematical explanations, simulation algorithms, and detailed statistical results.
 
 ## 📖 Main Reference
 
