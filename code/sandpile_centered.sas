@@ -1,12 +1,11 @@
 proc iml;
-
-    /* Initialize the grid */
+/* Grid initialisation */
     n = 201;
     grid = j(n, n, 0);
     center = ceil(n / 2);
-    grid[center, center] = 1000000;
+    grid[center, center] = 10000;
 
-    /* Continue until all sites are stable */
+/* The loop runs as long as unstable sites remain */
     do while (max(grid) >= 4);
 
         /* Identify unstable sites */
@@ -23,52 +22,28 @@ proc iml;
 
         /* Redistribute grains to valid neighboring sites */
 
-        idx = loc(mod(unstable - 1, n) > 0);
-        if ncol(idx) > 0 then
-            grid[left[idx]] = grid[left[idx]] + 1;
-
-        idx = loc(mod(unstable, n) > 0);
-        if ncol(idx) > 0 then
-            grid[right[idx]] = grid[right[idx]] + 1;
-
-        idx = loc(unstable > n);
-        if ncol(idx) > 0 then
-            grid[up[idx]] = grid[up[idx]] + 1;
-
-        idx = loc(unstable <= n*n - n);
-        if ncol(idx) > 0 then
-            grid[down[idx]] = grid[down[idx]] + 1;
+        id = loc(mod(unstable - 1, n) > 0);
+        if ncol(id) > 0 then grid[left[id]] = grid[left[id]] + 1;
+        id = loc(mod(unstable, n) > 0);
+        if ncol(id) > 0 then grid[right[id]] = grid[right[id]] + 1;
+        id = loc(unstable > n);
+        if ncol(id) > 0 then grid[up[id]] = grid[up[id]] + 1;
+        id = loc(unstable <= n*n - n);
+        if ncol(id) > 0 then grid[down[id]] = grid[down[id]] + 1;
 
     end;
 
     /* Display the final stable configuration */
     call heatmapcont(grid)
-        colorramp={
-            'CXF2E9F7'
-            'CXDCC6E8'
-            'CXB08AC6'
-            'CX8064A2'
-        }
+        colorramp={'CXF2E9F7' 'CXDCC6E8' 'CXB08AC6' 'CX8064A2'}
         displayoutlines=0;
 
     /* Measure reflection symmetry */
 
     grid_transpose = grid`;
-
     diagonal1 = (grid = grid_transpose)[:];
-
-    diagonal2 = (
-        grid = grid_transpose[n:1, n:1]
-    )[:];
-
-    horizontal = (
-        grid = grid[n:1, ]
-    )[:];
-
-    vertical = (
-        grid = grid[ ,n:1]
-    )[:];
-
+    diagonal2 = (grid = grid_transpose[n:1,n:1])[:];
+    horizontal = (grid = grid[n:1,]+)[:];
+    vertical = (grid = grid[ ,n:1])[:];
     print diagonal1 diagonal2 horizontal vertical;
-
 quit;
