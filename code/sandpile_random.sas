@@ -62,9 +62,7 @@ proc iml;
       colorramp={'CXF2E9F7' 'CXDCC6E8' 'CXB08AC6' 'CX8064A2'}
       displayoutlines=0;
 quit;
-\end{lstlisting}
 
-\begin{lstlisting}
 /*Create the avalanche-size frequency table*/
 proc freq data=avalanches noprint;
    table avalanche_size / out=size_frequency;

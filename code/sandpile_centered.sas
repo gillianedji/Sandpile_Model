@@ -3,7 +3,7 @@ proc iml;
     n = 201;
     grid = j(n, n, 0);
     center = ceil(n / 2);
-    grid[center, center] = 10000;
+    grid[center, center] = 10000000;
 
 /* The loop runs as long as unstable sites remain */
     do while (max(grid) >= 4);
